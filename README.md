@@ -1,97 +1,266 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# 🚦 Traffic Signal Management System (React Native)
 
-# Getting Started
+A **React Native + TypeScript** application that simulates a **4-way traffic signal system** at a cross-road intersection.
+The system automatically manages traffic lights with configurable cycle timing, pause/resume functionality, and reset controls.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+This project was created as a **practical implementation of traffic signal logic** often asked in React Native technical interviews.
 
-## Step 1: Start Metro
+---
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## 📱 Features
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+* 🚦 **4-Way Traffic Signal Simulation**
 
-```sh
-# Using npm
-npm start
+  * North
+  * East
+  * South
+  * West
 
-# OR using Yarn
-yarn start
+* ⏱ **Automatic Signal Control**
+
+  * Only **one direction can be GREEN at a time**
+  * Signal sequence follows:
+
+  ```
+  NORTH → EAST → SOUTH → WEST → repeat
+  ```
+
+* 🟢 **Green → Yellow → Red Logic**
+
+  * Yellow signal time is fixed
+  * Green time adjusts based on cycle time
+
+* ⏳ **Live Countdown Timer**
+
+  * Active signal shows remaining time
+  * Red signals show countdown until they turn green
+
+* ⏸ **Pause / Resume**
+
+  * Temporarily stop the traffic system
+
+* 🔄 **Reset Signals**
+
+  * Restart the system from the first signal
+
+* ⚙ **Dynamic Cycle Time**
+
+  * User can set the **traffic cycle duration (in seconds)**
+
+* 🔔 **Cycle Completion Notification**
+
+  * Toast/alert shown when one full traffic cycle completes
+
+* 🛣 **Cross-Road Visual Layout**
+
+  * Signals are placed visually like a real intersection
+
+---
+
+## 🧠 Traffic Logic
+
+Each traffic cycle is divided across **4 directions**.
+
+```
+Cycle Time = User Input
+Slot Time = Cycle Time / 4
 ```
 
-## Step 2: Build and run your app
+Example:
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+```
+Cycle Time = 60 sec
 
-### Android
+Slot per direction = 60 / 4 = 15 sec
 
-```sh
-# Using npm
-npm run android
-
-# OR using Yarn
-yarn android
+Green = 10 sec
+Yellow = 5 sec
 ```
 
-### iOS
+Signal flow:
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+```
+NORTH
+  GREEN (10s)
+  YELLOW (5s)
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+EAST
+  GREEN (10s)
+  YELLOW (5s)
 
-```sh
-bundle install
+SOUTH
+  GREEN (10s)
+  YELLOW (5s)
+
+WEST
+  GREEN (10s)
+  YELLOW (5s)
 ```
 
-Then, and every time you update your native dependencies, run:
+Then the cycle repeats.
 
-```sh
-bundle exec pod install
+---
+
+## 🧱 Project Structure
+
+```
+src
+│
+├── components
+│   ├── Intersection.tsx
+│   └── TrafficLight.tsx
+│
+├── hooks
+│   └── useTrafficController.ts
+│
+├── screens
+│   └── TrafficScreen.tsx
+│
+├── types
+│   └── traffic.ts
+│
+└── App.tsx
 ```
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+### Components
 
-```sh
-# Using npm
-npm run ios
+**TrafficLight**
 
-# OR using Yarn
-yarn ios
+* Renders signal lights (Red, Yellow, Green)
+* Displays countdown timer
+
+**Intersection**
+
+* Displays signals in cross-road layout
+* Connects traffic logic with UI
+
+**TrafficScreen**
+
+* Main screen
+* Controls:
+
+  * Cycle time input
+  * Apply
+  * Pause / Resume
+  * Reset
+
+**useTrafficController**
+
+* Handles complete traffic signal logic
+* Manages timers and signal state
+
+---
+
+## ⚙️ Installation
+
+### 1. Clone the Repository
+
+```
+git clone https://github.com/your-username/traffic-signal-management-system.git
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+### 2. Navigate to Project
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+```
+cd traffic-signal-management-system
+```
 
-## Step 3: Modify your app
+### 3. Install Dependencies
 
-Now that you have successfully run the app, let's make changes!
+```
+npm install
+```
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+or
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+```
+yarn install
+```
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+### 4. Run the Application
 
-## Congratulations! :tada:
+#### Android
 
-You've successfully run and modified your React Native App. :partying_face:
+```
+npx react-native run-android
+```
 
-### Now what?
+#### iOS
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+```
+npx react-native run-ios
+```
 
-# Troubleshooting
+---
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+## 🛠 Tech Stack
 
-# Learn More
+* **React Native**
+* **TypeScript**
+* React Hooks
+* Custom Hooks Architecture
 
-To learn more about React Native, take a look at the following resources:
+---
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+## 📸 Screens
+
+Main features include:
+
+* Cross-road traffic simulation
+* Signal timer countdown
+* Cycle time control
+* Pause / Resume system
+
+*(You can add screenshots here after running the app)*
+
+---
+
+## 🧩 Edge Case Handling
+
+The system validates minimum cycle time.
+
+Since **yellow signal is fixed at 5 seconds**, cycle time must allow at least **1 second green signal**.
+
+Minimum allowed cycle time:
+
+```
+(yellowTime + 1) × 4
+```
+
+Example:
+
+```
+(5 + 1) × 4 = 24 seconds
+```
+
+Cycle time below this value is rejected.
+
+---
+
+## 🚀 Possible Improvements
+
+Future enhancements could include:
+
+* Emergency vehicle priority
+* Traffic density based signal timing
+* Real-time vehicle simulation
+* Animated traffic lights
+* Web dashboard monitoring
+
+---
+
+## 👨‍💻 Author
+
+**Ashish Jambukiya**
+
+React Native Developer
+
+---
+
+## 📄 License
+
+This project is licensed under the **MIT License**.
+
+---
+
+⭐ If you found this project helpful, consider giving it a **star** on GitHub!
